@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KDDB Poetry Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__header">
+        <div>
+          <h1>Poetry Index</h1>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Close sidebar"></button>
+      </div>
+
+      <div class="sidebar__controls">
+        <div class="file-loader" id="fileLoader" hidden>
+          <p>Open <code>poems_dataset.json</code> if the browser blocks local fetch.</p>
+          <input id="datasetFileInput" type="file" accept=".json,application/json">
+        </div>
+
+        <div class="toolbar">
+          <label class="search-field" for="searchInput">
+            <input id="searchInput" type="search" placeholder="Search poems">
+          </label>
+          <!--
+          <div class="toolbar__actions">
+            <button id="sortToggle" class="icon-button" type="button" aria-label="Change sort order" title="Change sort order"></button>
+            <button id="randomPoem" class="icon-button icon-button--random" type="button" aria-label="Open a random poem" title="Open a random poem"></button>
+          </div>
+          -->
+        </div>
+      </div>
+
+      <nav class="toc" id="toc" aria-label="Poem list"></nav>
+    </aside>
+
+    <main class="reader">
+      <header class="reader__header">
+        <button class="sidebar-launch" id="sidebarLaunch" type="button">Browse Poems</button>
+        <div class="reader__heading">
+          <p class="eyebrow">Poem</p>
+          <h2 id="poemTitle">Loading...</h2>
+          <div class="reader__meta" id="poemMeta"></div>
+        </div>
+      </header>
+
+      <section class="reader__content">
+        <article class="poem-card">
+          <pre class="poem-body" id="poemBody"></pre>
+        </article>
+      </section>
+
+      <footer class="reader__footer">
+        <button id="prevPoem" class="reader__text-nav" type="button">Previous</button>
+        <button id="nextPoem" class="reader__text-nav" type="button">Next</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
